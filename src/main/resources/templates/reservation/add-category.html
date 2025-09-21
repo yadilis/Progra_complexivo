@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Zoológico - Reserva</title>
+  <style>
+    body {
+        background-color: #eafaf1;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        max-width: 600px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        background-color: #fffdf7;
+    }
+
+    h1 {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .btn-success {
+        background-color: #27ae60;
+        border: none;
+        width: 100%;
+    }
+
+    .btn-success:hover {
+        background-color: #2ecc71;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #34495e;
+    }
+  </style>
+</head>
+<body>
+
+
+<div class="container mt-5">
+  <div class="card">
+    <h1 th:text="${reserva.id == null} ? 'Agregar Reserva ' : 'Editar Reserva '"></h1>
+
+    <form th:action="@{${reserva.id} == null ? '/reservas/add' : '/reservas/edit/' + ${reserva.id}}"
+          th:object="${reserva}" method="post">
+
+      <div class="mb-3">
+        <label for="nombreCliente" class="form-label">Nombre del Cliente</label>
+        <input th:field="*{nombreCliente}" type="text" class="form-control" id="nombreCliente" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="correo" class="form-label">Correo Electrónico</label>
+        <input th:field="*{correo}" type="email" class="form-control" id="correo" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="telefono" class="form-label">Teléfono</label>
+        <input th:field="*{telefono}" type="tel" class="form-control" id="telefono" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="cantidadPersonas" class="form-label">Cantidad de Personas</label>
+        <input th:field="*{cantidadPersonas}" type="number" class="form-control" id="cantidadPersonas" min="1" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="fechaReserva" class="form-label">Fecha de la Reserva</label>
+        <input th:field="*{fechaReserva}" type="date" class="form-control" id="fechaReserva" required>
+      </div>
+
+
+      <div class="mb-3">
+        <label for="horaReserva" class="form-label">Hora de la Reserva</label>
+        <input th:field="*{horaReserva}" type="time" class="form-control" id="horaReserva" required>
+      </div>
+
+
+      <div class="mb-3">
+        <label for="tipoEntrada" class="form-label">Tipo de Entrada</label>
+        <select th:field="*{tipoEntrada}" class="form-select" id="tipoEntrada" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="Adulto">Adulto</option>
+          <option value="Niño">Niño</option>
+          <option value="Familiar">Familiar</option>
+          <option value="VIP">VIP</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="observaciones" class="form-label">Observaciones</label>
+        <textarea th:field="*{observaciones}" class="form-control" id="observaciones" rows="3" placeholder="Alguna nota especial"></textarea>
+      </div>
+
+      <div class="mb-3 form-check">
+        <input th:field="*{visitaGuiada}" type="checkbox" class="form-check-input" id="visitaGuiada">
+        <label class="form-check-label" for="visitaGuiada">Desea visita guiada</label>
+      </div>
+
+
+
+      <button type="submit" class="btn btn-success"
+              th:text="${reserva.id} == null ? 'Guardar Reserva 🐯' : 'Actualizar Reserva 🦓'"></button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

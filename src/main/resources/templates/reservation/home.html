@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Zoológico - Reservas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #eafaf1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        h1.display-4 {
+            font-weight: bold;
+            color: #2c3e50;
+            text-shadow: 1px 1px 2px #95a5a6;
+        }
+
+        .table thead {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #d1f2d1;
+        }
+
+        .btn-success {
+            background-color: #27ae60;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #2ecc71;
+        }
+
+        .btn-warning {
+            background-color: #f39c12;
+            border: none;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-danger {
+            background-color: #c0392b;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background-color: #e74c3c;
+        }
+
+        .container {
+            max-width: 95%;
+        }
+
+        .d-inline-flex {
+            justify-content: center;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #a3e4a3;
+        }
+
+    </style>
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">ZOOLOGICO</a>
+        <a class="navbar-brand ms-auto" href="/logout">Cerrar sesión</a>
+    </div>
+</nav>
+
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="display-4">RESERVAS</h1>
+    </div>
+
+    <div class="mb-3" th:if="${role != 'ROLE_USER'}">
+        <a class="btn btn-success" th:href="@{/reservas/add}">Agregar Reserva</a>
+    </div>
+
+    <table class="table table-striped table-bordered table-hover">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Cantidad Personas</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Tipo Entrada</th>
+            <th>Observaciones</th>
+            <th>Visita Guiada</th>
+
+            <th class="text-center" th:if="${role != 'ROLE_USER'}">Opciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="reserva : ${reservas}">
+            <td th:text="${reserva.id}"></td>
+            <td th:text="${reserva.nombreCliente}"></td>
+            <td th:text="${reserva.correo}"></td>
+            <td th:text="${reserva.telefono}"></td>
+            <td th:text="${reserva.cantidadPersonas}"></td>
+            <td th:text="${reserva.fechaReserva}"></td>
+            <td th:text="${reserva.horaReserva}"></td>
+            <td th:text="${reserva.tipoEntrada}"></td>
+            <td th:text="${reserva.observaciones}"></td>
+            <td th:text="${reserva.visitaGuiada} ? 'Sí' : 'No'"></td>
+
+            <td class="text-center" th:if="${role != 'ROLE_USER'}">
+                <div class="d-inline-flex gap-2">
+                    <a th:href="@{/reservas/edit/{id}(id=${reserva.id})}" class="btn btn-warning btn-sm">Editar</a>
+                    <form th:action="@{/reservas/delete/{id}(id=${reserva.id})}" method="post"
+                          onsubmit="return confirm('Seguro que deseas eliminar la reserva?');">
+                        <button class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
